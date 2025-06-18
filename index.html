@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Auto Doc Uploader</title>
+    <link
+      rel="icon"
+      href="https://flexsoftr.com/wp-content/uploads/al_opt_content/IMAGE/flexsoftr.com/wp-content/uploads/2025/04/cropped-Flex-SOftr.png.bv_resized_desktop.png.bv.webp"
+    />
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f1f5f9;
+        margin: 0;
+        padding: 0;
+        color: #1e293b;
+      }
+
+      .container {
+        max-width: 720px;
+        margin: 50px auto;
+        background: #ffffff;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        padding: 40px;
+        border-radius: 16px;
+        text-align: center;
+      }
+
+      .logo {
+        width: 140px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        font-size: 26px;
+        color: #0f172a;
+      }
+
+      button {
+        padding: 12px 28px;
+        font-size: 16px;
+        margin: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: #0ea5e9;
+        color: white;
+        transition: background-color 0.3s;
+      }
+
+      button:hover {
+        background-color: #0284c7;
+      }
+
+      pre {
+        margin-top: 20px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-size: 13px;
+        text-align: left;
+        height: 300px;
+        overflow-y: auto;
+        padding: 16px;
+        border-radius: 8px;
+      }
+
+      #selected-folder {
+        font-weight: 500;
+        margin: 10px 0;
+        color: #334155;
+      }
+
+      .footer {
+        margin-top: 40px;
+        font-size: 14px;
+        color: #475569;
+      }
+
+      .footer a {
+        color: #0ea5e9;
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <img
+        class="logo"
+        src="https://flexsoftr.com/wp-content/uploads/al_opt_content/IMAGE/flexsoftr.com/wp-content/uploads/2025/04/cropped-Flex-SOftr.png.bv_resized_desktop.png.bv.webp"
+        alt="Flex Softr Logo"
+      />
+      <h2>📤 Auto Doc Uploader</h2>
+
+      <button onclick="chooseFolder()">📁 Select Folder</button>
+      <p id="selected-folder">No folder selected</p>
+
+      <button onclick="runAutomation()">🚀 Start Upload</button>
+
+      <pre id="log">Log output will appear here...</pre>
+
+      <div class="footer">
+        <p>
+          <strong>Author:</strong>
+          <a href="https://www.linkedin.com/in/abdullahbinziad/" target="_blank"
+            >ABDULLAH BIN ZIAD</a
+          >
+        </p>
+        <p>
+          <strong>Website:</strong>
+          <a href="https://www.flexsoftr.com" target="_blank"
+            >www.flexsoftr.com</a
+          >
+        </p>
+        <p>
+          <strong>Support:</strong>
+          <a href="mailto:support@flexsoftr.com">support@flexsoftr.com</a>
+        </p>
+        <p><strong>Contact:</strong> +8801780667954</p>
+      </div>
+    </div>
+
+    <script>
+      let folderPath = null;
+
+      async function chooseFolder() {
+        folderPath = await window.electronAPI.selectFolder();
+        document.getElementById("selected-folder").textContent = folderPath
+          ? `📂 Selected Folder: ${folderPath}`
+          : "❌ No folder selected.";
+      }
+
+      async function runAutomation() {
+        if (!folderPath) {
+          alert("⚠️ Please select a folder first.");
+          return;
+        }
+
+        const log = document.getElementById("log");
+        log.textContent = "🚀 Starting automation...\n";
+
+        await window.electronAPI.runAutomation(folderPath);
+      }
+
+      window.electronAPI.onLog((message) => {
+        const log = document.getElementById("log");
+        log.textContent += message;
+        log.scrollTop = log.scrollHeight;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "auto-doc-uploader",
+  "version": "1.0.0",
+  "description": "Auto Doc Uploader: A desktop software to automate document uploads to eProcure.gov.bd",
+  "author": "Flex Softr (https://www.flexsoftr.com)",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make",
+    "publish": "electron-forge publish"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "icon": "src/icon.ico"
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-squirrel",
+          "config": {
+            "name": "auto_doc_uploader",
+            "authors": "Flex Softr",
+            "description": "A powerful automation tool to upload files to Bangladesh e-GP (eprocure.gov.bd)",
+            "setupIcon": "src/icon.ico"
+          }
+        },
+        {
+          "name": "@electron-forge/maker-zip",
+          "platforms": [
+            "win32"
+          ]
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.8.1",
+    "@electron-forge/maker-deb": "^7.8.1",
+    "@electron-forge/maker-rpm": "^7.8.1",
+    "@electron-forge/maker-squirrel": "^7.8.1",
+    "@electron-forge/maker-zip": "^7.8.1",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.8.1",
+    "@electron-forge/plugin-fuses": "^7.8.1",
+    "@electron/fuses": "^1.8.0",
+    "electron": "^27.1.1"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1",
+    "puppeteer": "^24.10.0"
+  }
+}
