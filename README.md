@@ -1,112 +1,75 @@
-# 📤 Auto Doc Uploader
+# 📤 Auto Doc Uploader (Chrome / Edge extension)
 
-**Auto Doc Uploader** is a powerful desktop automation tool built using **Electron + Puppeteer**. It simplifies the process of uploading documents (PDFs) to [eProcure.gov.bd](https://www.eprocure.gov.bd), Bangladesh's official e-GP portal.
+Upload a whole folder of documents to [eProcure.gov.bd](https://www.eprocure.gov.bd) (Bangladesh e-GP) in one go. Each file's name (without the extension) is filled in as its description.
 
-> 🚀 Developed by [Flex Softr](https://www.flexsoftr.com) – Powering business automation in Bangladesh.
+Version 2 is a browser extension. It runs inside the user's own Chrome or Microsoft Edge, so **Node.js, Puppeteer, Chromium or an installer are not needed any more**.
 
----
-
-## 🧰 Features
-
-✅ Select a local folder with multiple PDF files  
-✅ Auto-fills description with the file name  
-✅ Automates file uploads to eGP (eprocure.gov.bd)  
-✅ Intuitive GUI with folder selection and start button  
-✅ Live log viewer for upload progress  
-✅ Headless browser automation with Puppeteer  
+> Developed by [Flex Softr](https://www.flexsoftr.com)
 
 ---
 
-## 📸 Screenshot
+## ইনস্টল (বাংলা)
 
-<img src="https://flexsoftr.com/wp-content/uploads/al_opt_content/IMAGE/flexsoftr.com/wp-content/uploads/2025/04/cropped-Flex-SOftr.png.bv_resized_desktop.png.bv.webp" alt="Auto Doc Uploader" width="300"/>
+1. `auto-doc-uploader-extension.zip` ফাইলটা আনজিপ করুন (অথবা এই রিপোর `extension` ফোল্ডারটা নিন)। ফোল্ডারটা এমন জায়গায় রাখুন যেখান থেকে মুছে যাবে না।
+2. Chrome এ `chrome://extensions` খুলুন (Edge এ `edge://extensions`)।
+3. উপরে ডান দিকে (Edge এ বাম দিকে) **Developer mode** চালু করুন।
+4. **Load unpacked** চাপুন এবং আনজিপ করা `extension` ফোল্ডারটা বেছে নিন।
+5. টুলবারের পাজল আইকন থেকে **Auto Doc Uploader** পিন করে রাখুন।
+
+Chrome Web Store এ পাবলিশ করা হলে শুধু "Add to Chrome" চাপলেই হবে, Developer mode লাগবে না।
+
+## ব্যবহার (বাংলা)
+
+1. e-GP তে লগইন করে যে পেজে ফাইল আপলোড করবেন সেখানে যান।
+2. টুলবারে **Auto Doc Uploader** আইকনে ক্লিক করুন। পাশে একটা প্যানেল খুলবে।
+3. **Choose folder** দিয়ে ফাইলের ফোল্ডারটা বেছে নিন (ব্রাউজার একবার জিজ্ঞেস করবে, Upload চাপুন)।
+4. **Start upload** চাপুন। প্রতিটা ফাইল একটা একটা করে আপলোড হবে, লগে দেখা যাবে।
+5. কোনো ফাইল ফেল করলে **Retry failed** চাপুন।
 
 ---
 
-## ⚙️ System Requirements
+## Install (English)
 
-| Requirement | Details                     |
-|------------|-----------------------------|
-| 🖥 OS       | Windows 10 or higher        |
-| 📦 Node.js | **v20.11.0** (LTS recommended) |
-| 🌐 Internet | Required for login/upload   |
-| 🧠 Puppeteer | Globally installed (with Chromium) |
+1. Unzip `auto-doc-uploader-extension.zip` (or take the `extension` folder of this repo) and keep it somewhere permanent.
+2. Open `chrome://extensions` (or `edge://extensions` in Edge).
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and pick the `extension` folder.
+5. Pin **Auto Doc Uploader** from the puzzle-piece menu.
+
+## How it works
+
+1. Log in to e-GP and open the page where documents are uploaded.
+2. Click the toolbar icon to open the side panel.
+3. Choose the folder (only files directly in it are used; sub-folders and hidden files are skipped) or pick files.
+4. Press **Start upload**. For each file the extension:
+   - puts the file into the upload field (`#fileUpload`),
+   - fills the description (`#txtDescription`) with the file name without its extension,
+   - clicks the upload button (`#button`),
+   - waits until e-GP shows the file name on the page, then pauses 2 seconds and moves on.
+5. Failed files can be retried. **Stop** ends the run after the current step.
+
+If e-GP ever renames these fields, change the selectors under **Advanced settings** in the panel; no code change or reinstall is needed.
+
+## Project structure
+
+```
+extension/
+├── manifest.json     # Manifest V3, only has access to eprocure.gov.bd
+├── background.js     # Opens the side panel from the toolbar icon
+├── sidepanel.html    # The UI
+├── sidepanel.css
+├── sidepanel.js      # File picking, upload loop, page automation
+└── icons/
+```
+
+Requirements: Chrome 116+ or Microsoft Edge 116+ on Windows, macOS or Linux.
+
+To make a zip for the Chrome Web Store: zip the contents of the `extension` folder.
+
+## Old desktop version (v1)
+
+The original Electron + Puppeteer app (`main.js`, `automation.js`, `index.html`, `preload.js`) is still in the repo for reference. It needed Node.js 20 and a global Puppeteer install with its own Chromium on every computer, which is why it broke on new laptops. Use the extension instead.
 
 ---
 
-## 🚀 Getting Started
-
-### 1️⃣ Clone the Project
-
-```bash
-git clone https://github.com/your-username/auto-doc-uploader.git
-cd auto-doc-uploader
-2️⃣ Install Dependencies
-bash
-Copy
-Edit
-npm install
-3️⃣ Install Puppeteer Globally
-bash
-Copy
-Edit
-npm install -g puppeteer
-⚠️ This installs Chromium, which Puppeteer uses to automate browsing.
-
-▶️ Running the App (Development)
-bash
-Copy
-Edit
-npm start
-📦 Build Standalone Installer (Windows EXE)
-bash
-Copy
-Edit
-npm run make
-Your installer will be found in the out/ directory.
-
-💻 How It Works
-Open the app and select the folder containing PDF files.
-
-Click "Start Upload".
-
-The app opens a browser window and navigates to eprocure.gov.bd.
-
-You log in manually within 45 seconds.
-
-The automation script uploads files one by one and fills descriptions automatically.
-
-🗂️ Project Structure
-bash
-Copy
-Edit
-.
-├── automation.js      # Puppeteer script
-├── main.js            # Electron main process
-├── preload.js         # IPC bridge
-├── index.html         # UI with log & folder picker
-├── forge.config.js    # Electron Forge config
-├── package.json       # Project metadata
-❗ Note for Standalone EXE Users
-Even if you’re using the generated .exe, make sure to:
-
-✅ Install Node.js (v20.11.0): https://nodejs.org
-
-✅ Install Puppeteer globally:
-
-bash
-Copy
-Edit
-npm install -g puppeteer
-👤 Author & Credits
-👨‍💻 Abdullah Bin Ziad
-🔗 LinkedIn
-🌐 Flex Softr
-📧 support@flexsoftr.com
-📱 +8801780667954
-
-
-⚡ Need a custom automation solution?
-Visit 👉 https://www.flexsoftr.com
-Let’s build your next powerful desktop or browser automation tool.
-
+👨‍💻 Abdullah Bin Ziad · 🌐 [Flex Softr](https://www.flexsoftr.com) · 📧 support@flexsoftr.com · 📱 +8801780667954

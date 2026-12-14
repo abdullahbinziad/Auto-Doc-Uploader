@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Auto Doc Uploader</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" width="28" height="28" />
+      <div>
+        <h1>Auto Doc Uploader</h1>
+        <p class="sub">e-GP (eprocure.gov.bd)</p>
+      </div>
+    </header>
+
+    <section class="step">
+      <h2><span class="num">1</span> Log in to e-GP and open the upload page</h2>
+      <p class="hint">e-GP তে লগইন করে যে পেজে ফাইল আপলোড করবেন সেখানে যান।</p>
+      <label for="tab">e-GP tab</label>
+      <div class="row">
+        <select id="tab"></select>
+        <button id="openEgp" class="secondary" type="button">Open e-GP</button>
+      </div>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">2</span> Choose the files</h2>
+      <p class="hint">যে ফোল্ডারে ফাইলগুলো আছে সেটা বেছে নিন। ফাইলের নামই Description হবে।</p>
+      <div class="row">
+        <label class="button secondary">
+          Choose folder
+          <input id="folderInput" type="file" webkitdirectory hidden />
+        </label>
+        <label class="button secondary">
+          Choose files
+          <input id="filesInput" type="file" multiple hidden />
+        </label>
+      </div>
+      <p id="summary" class="summary">No files chosen.</p>
+      <ol id="fileList" class="files"></ol>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">3</span> Upload</h2>
+      <div class="row">
+        <button id="start" type="button" disabled>Start upload</button>
+        <button id="stop" class="danger" type="button" hidden>Stop</button>
+        <button id="retry" class="secondary" type="button" hidden>Retry failed</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Log</h2>
+      <pre id="log"></pre>
+    </section>
+
+    <details>
+      <summary>Advanced settings</summary>
+      <p class="hint">
+        Only change these if e-GP changes its page. They are CSS selectors on the upload page.
+      </p>
+      <label for="selFile">File field</label>
+      <input id="selFile" type="text" />
+      <label for="selDesc">Description field</label>
+      <input id="selDesc" type="text" />
+      <label for="selSubmit">Upload button</label>
+      <input id="selSubmit" type="text" />
+      <div class="grid">
+        <div>
+          <label for="pause">Pause between files (s)</label>
+          <input id="pause" type="number" min="0" step="1" />
+        </div>
+        <div>
+          <label for="timeout">Wait per file (s)</label>
+          <input id="timeout" type="number" min="10" step="5" />
+        </div>
+      </div>
+      <div class="row">
+        <button id="saveSettings" class="secondary" type="button">Save</button>
+        <button id="resetSettings" class="secondary" type="button">Reset to default</button>
+      </div>
+    </details>
+
+    <footer>
+      Made by <a href="https://www.flexsoftr.com" target="_blank" rel="noopener">Flex Softr</a>
+    </footer>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

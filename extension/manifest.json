@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Doc Uploader for e-GP",
+  "short_name": "Auto Doc Uploader",
+  "version": "2.0.0",
+  "description": "Upload a whole folder of documents to eprocure.gov.bd (Bangladesh e-GP), with the file name as the description.",
+  "author": "Flex Softr",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "scripting", "storage"],
+  "host_permissions": ["https://www.eprocure.gov.bd/*", "https://eprocure.gov.bd/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": {
+    "default_title": "Auto Doc Uploader",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}
